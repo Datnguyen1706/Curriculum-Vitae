@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bản Thân Tôi • Nguyễn Chí Đạt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: transparent;
+      color: #F8FAFC;
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    
+  .bio-panel {
+    position: relative;
+    background: #060D18;
+    border: 1px solid rgba(0, 217, 204, 0.25);
+    border-radius: 20px;
+    padding: 36px 30px;
+    overflow: hidden;
+    font-family: 'Noto Serif', Georgia, serif;
+    box-shadow: 0 24px 60px rgba(2, 6, 23, 0.65);
+  }
+  .bio-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(0, 217, 204, 0.16) 1px, transparent 1px);
+    background-size: 20px 20px;
+    opacity: 0.45;
+    pointer-events: none;
+  }
+  .wave-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.28;
+    pointer-events: none;
+  }
+  .bio-content { position: relative; z-index: 2; }
+  .bio-heading {
+    text-align: center;
+    font-size: clamp(22px, 3vw, 28px);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #00D9CC;
+    text-shadow: 0 0 20px rgba(0, 217, 204, 0.45);
+    margin-bottom: 20px;
+  }
+  .bio-p {
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: #E2E8F0;
+    margin-bottom: 12px;
+    text-align: justify;
+  }
+  .bio-quote {
+    text-align: center;
+    font-style: italic;
+    color: #7DD3FC;
+    font-size: 14px;
+    margin: 14px 0 18px;
+  }
+  .cyan-hr {
+    height: 1px;
+    border: none;
+    background: linear-gradient(90deg, transparent, #00D9CC, transparent);
+    margin: 18px 0;
+  }
+  .bio-p-en {
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: #CBD5E1;
+    margin-bottom: 12px;
+    text-align: justify;
+  }
+  @media (max-width: 480px) {
+    .bio-panel { padding: 26px 18px; }
+  }
+
+  </style>
+</head>
+<body>
+
+<div class="bio-panel">
+  <svg class="wave-bg" viewBox="0 0 800 500" preserveAspectRatio="none">
+    <defs>
+      <radialGradient id="g1" cx="85%" cy="15%" r="55%">
+        <stop offset="0%" stop-color="#00D9CC" stop-opacity="0.55" />
+        <stop offset="100%" stop-color="#060D18" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    <rect width="800" height="500" fill="url(#g1)" />
+    <path d="M0,340 Q220,250 420,330 T800,290" fill="none" stroke="#00D9CC" stroke-width="1.5" stroke-opacity="0.55" />
+    <path d="M0,380 Q240,290 440,370 T800,330" fill="none" stroke="#38BDF8" stroke-width="1.2" stroke-opacity="0.45" />
+  </svg>
+
+  <div class="bio-content">
+    <h2 class="bio-heading">BẢN THÂN TÔI</h2>
+
+    <p class="bio-p">
+      Xin chào, tôi là <strong>Nguyễn Chí Đạt</strong> (MSSV: 125000004), sinh viên lớp 25CT111 ngành Công nghệ Thông tin
+      tại Trường Đại học Lạc Hồng. Tôi theo đuổi định hướng kết hợp giữa sáng tạo thị giác (Thiết kế UI/UX, Đồ họa &amp; Dựng Video)
+      với tư duy kỹ thuật hệ thống (Lập trình Website Fullstack, IoT và Thị giác máy tính OpenCV).
+    </p>
+    <p class="bio-p">
+      Trong quá trình học tập và thực hành tại phòng lab, tôi luôn coi trọng sự chỉn chu từ từng dòng mã đến trải nghiệm người dùng,
+      không ngừng thử nghiệm các giải pháp công nghệ thực tế để biến ý tưởng thành sản phẩm hoàn chỉnh.
+    </p>
+    <div class="bio-quote">“Không ngừng học hỏi, không ngừng hoàn thiện bản thân.”</div>
+
+    <hr class="cyan-hr" />
+
+    <p class="bio-p-en">
+      Hello, I am <strong>Nguyen Chi Dat</strong>, an Information Technology student (Class 25CT111, ID: 125000004) at Lac Hong University.
+      My focus bridges visual craftsmanship—UI/UX Design, Graphic Design, and Video Editing—with solid engineering in Fullstack Web Development,
+      IoT Embedded Systems, and Computer Vision.
+    </p>
+    <p class="bio-p-en">
+      Through hands-on lab projects and web platforms, I strive to build reliable, user-centered technology products while continuously sharpening my technical depth.
+    </p>
+    <div class="bio-quote">“Never stop learning, never stop improving yourself.”</div>
+  </div>
+</div>
+
+
+</body>
+</html>

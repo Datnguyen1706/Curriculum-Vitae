@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laser Divider • ChiDat.Nexus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: transparent;
+      color: #F8FAFC;
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    
+  .laser-wrap {
+    padding: 16px 8px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+  }
+  .crosshair {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: rgba(56, 189, 248, 0.55);
+    user-select: none;
+  }
+  .laser-bar {
+    position: relative;
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(56,189,248,0.08), rgba(56,189,248,0.35), rgba(56,189,248,0.08));
+    overflow: visible;
+  }
+  .laser-sweep {
+    position: absolute;
+    top: -1px;
+    left: -18%;
+    width: 24%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #38BDF8, #7DD3FC, transparent);
+    filter: drop-shadow(0 0 8px #38BDF8);
+    animation: sweep 3.6s ease-in-out infinite;
+  }
+  .diamond {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    background: #0B0F17;
+    border: 1.5px solid #38BDF8;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+  @keyframes sweep {
+    0% { left: -20%; opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { left: 100%; opacity: 0; }
+  }
+
+  </style>
+</head>
+<body>
+
+<div class="laser-wrap">
+  <span class="crosshair">+</span>
+  <div class="laser-bar">
+    <div class="laser-sweep"></div>
+    <div class="diamond"></div>
+  </div>
+  <span class="crosshair">+</span>
+</div>
+
+
+</body>
+</html>

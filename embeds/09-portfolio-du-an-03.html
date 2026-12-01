@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hệ thống Web Fullstack &amp; REST API Dashboard • ChiDat.Nexus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: transparent;
+      color: #F8FAFC;
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    
+  .proj-card {
+    background: #0B0F17;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 18px;
+    padding: 26px 24px;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.25);
+  }
+  .proj-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: #38BDF8;
+    margin-bottom: 8px;
+  }
+  .proj-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #F8FAFC;
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .proj-desc {
+    font-size: 13.5px;
+    line-height: 1.68;
+    color: #CBD5E1;
+    margin-bottom: 14px;
+  }
+  .proj-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 18px;
+  }
+  .proj-list li {
+    font-size: 13px;
+    line-height: 1.55;
+    color: #94A3B8;
+    padding-left: 16px;
+    position: relative;
+  }
+  .proj-list li::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    color: #38BDF8;
+  }
+  .stack-row { display: flex; flex-wrap: wrap; gap: 7px; }
+  .stack-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: #131926;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    color: #7DD3FC;
+  }
+
+  </style>
+</head>
+<body>
+
+<div class="proj-card">
+  <div class="proj-eyebrow">DỰ ÁN 03 • WEBSITE FULLSTACK</div>
+  <h3 class="proj-title">Hệ thống Web Fullstack &amp; REST API Dashboard</h3>
+  <p class="proj-desc">Nền tảng website quản lý dữ liệu theo thời gian thực gồm giao diện Frontend Responsive hiện đại kết nối Backend Node.js/Express chuẩn RESTful, xác thực JWT và lưu trữ cơ sở dữ liệu.</p>
+  <ul class="proj-list">
+    <li>Frontend xây dựng theo kiến trúc component tái sử dụng, tối ưu UX trên desktop &amp; mobile.</li>
+    <li>Backend REST API bảo mật với JWT Auth, phân quyền và validate dữ liệu đầu vào.</li>
+    <li>Đồng bộ CRUD tức thời với cơ sở dữ liệu MongoDB / SQL và xuất báo cáo.</li>
+  </ul>
+  <div class="stack-row">
+    <span class="stack-pill">React / Tailwind</span>
+    <span class="stack-pill">Node.js / Express</span>
+    <span class="stack-pill">REST API</span>
+    <span class="stack-pill">MongoDB / SQL</span>
+    <span class="stack-pill">JWT Auth</span>
+  </div>
+</div>
+
+
+</body>
+</html>

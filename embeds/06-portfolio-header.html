@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Header • ChiDat.Nexus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: transparent;
+      color: #F8FAFC;
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    
+  .p-banner {
+    background: linear-gradient(145deg, rgba(17, 23, 36, 0.96), rgba(11, 15, 23, 0.98));
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 22px;
+    padding: 36px 32px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .p-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: #38BDF8;
+    margin-bottom: 10px;
+  }
+  .p-title {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 700;
+    color: #F8FAFC;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  .p-desc {
+    max-width: 620px;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: #94A3B8;
+  }
+  .p-right { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+  .kpi-box {
+    background: #131926;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 14px;
+    padding: 12px 18px;
+    text-align: right;
+  }
+  .kpi-num { font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700; color: #38BDF8; }
+  .kpi-lbl { font-size: 12px; color: #CBD5E1; margin-top: 2px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.10);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: #7DD3FC;
+  }
+  @media (max-width: 760px) {
+    .p-banner { padding: 24px 18px; }
+    .p-right { align-items: flex-start; }
+    .kpi-box { text-align: left; }
+  }
+
+  </style>
+</head>
+<body>
+
+<div class="p-banner">
+  <div>
+    <div class="p-eyebrow">PORTFOLIO • SẢN PHẨM &amp; THỰC HÀNH</div>
+    <h1 class="p-title">Dự án &amp; Kỹ năng Chuyên ngành</h1>
+    <p class="p-desc">
+      Tổng hợp các đồ án tiêu biểu của Nguyễn Chí Đạt (LHU • 25CT111) ở cả 4 mảng:
+      Hệ thống IoT nhúng, AI Thị giác máy tính, Website Fullstack và Thiết kế UI/UX — Dựng Video.
+    </p>
+  </div>
+  <div class="p-right">
+    <div class="kpi-box">
+      <div class="kpi-num">04+</div>
+      <div class="kpi-lbl">Dự án Thực hành &amp; Đồ án</div>
+    </div>
+    <div class="badges">
+      <span class="badge">UI/UX &amp; Video</span>
+      <span class="badge">Web Fullstack</span>
+      <span class="badge">IoT &amp; OpenCV</span>
+    </div>
+  </div>
+</div>
+
+
+</body>
+</html>

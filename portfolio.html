@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChiDat.Nexus — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Lato:wght@400;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background: #FFFFFF;
+      color: #0B0F17;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Native Google Sites Simple Header (56px white bar) */
+    .gs-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 56px;
+      background: #FFFFFF;
+      border-bottom: 1px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      font-family: 'Lato', sans-serif;
+    }
+    .gs-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #212121;
+    }
+    .gs-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: #0B0F17;
+      border: 1.5px solid #38BDF8;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gs-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .gs-site-title { font-size: 19px; font-weight: 400; letter-spacing: -0.01em; color: #212121; }
+    .gs-nav { display: flex; align-items: center; gap: 22px; }
+    .gs-nav-link {
+      text-decoration: none;
+      color: #334155;
+      font-size: 15px;
+      font-weight: 400;
+      padding: 6px 2px;
+      transition: color 0.15s;
+    }
+    .gs-nav-link:hover { color: #226E93; }
+    .gs-nav-link.active { font-weight: 700; color: #0F172A; }
+
+    /* Bokeh Dark Section Backdrop (mimicking Google Sites image-backed section) */
+    .bokeh-section {
+      background-color: #06101B;
+      background-image:
+        radial-gradient(circle at 12% 20%, rgba(14, 116, 144, 0.38), transparent 42%),
+        radial-gradient(circle at 86% 15%, rgba(56, 189, 248, 0.22), transparent 36%),
+        radial-gradient(circle at 75% 85%, rgba(20, 184, 166, 0.22), transparent 40%),
+        radial-gradient(circle at 25% 80%, rgba(15, 23, 42, 0.9), transparent 50%);
+      padding: 36px 20px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .split-2 {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+    .photo-frame {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      background: #0B0F17;
+      min-height: 380px;
+      box-shadow: 0 24px 60px rgba(2, 6, 23, 0.6);
+    }
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    .white-nav-strip {
+      background: #FFFFFF;
+      padding: 26px 20px;
+    }
+    .native-btn-row {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .native-blue-btn {
+      display: block;
+      text-align: center;
+      background: #1E6C93;
+      color: #FFFFFF;
+      font-family: 'Lato', sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 11px 16px;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .native-blue-btn:hover { background: #185777; }
+    @media (max-width: 820px) {
+      .split-2, .native-btn-row { grid-template-columns: 1fr; }
+      .gs-header { padding: 0 14px; }
+      .gs-nav { gap: 12px; }
+      .gs-nav-link { font-size: 13.5px; }
+    }
+    
+  .footer-shell { max-width: 1120px; margin: 0 auto; }
+  .contact-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .c-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(56,189,248,0.55));
+  }
+  .c-line.right {
+    background: linear-gradient(270deg, transparent, rgba(56,189,248,0.55));
+  }
+  .c-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: rgba(17, 23, 36, 0.9);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: #7DD3FC;
+    backdrop-filter: blur(8px);
+  }
+  .radar {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #38BDF8;
+    box-shadow: 0 0 10px #38BDF8;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 20px;
+    margin-bottom: 18px;
+  }
+  .info-card {
+    background: rgba(11, 15, 23, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-left: 4px solid #38BDF8;
+    border-radius: 18px;
+    padding: 26px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .info-card h3 { font-size: 20px; font-weight: 800; color: #F8FAFC; margin-bottom: 8px; }
+  .info-sub { font-size: 13.5px; color: #94A3B8; line-height: 1.6; margin-bottom: 14px; }
+  .info-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    font-size: 13.5px;
+    color: #CBD5E1;
+  }
+  .info-list li strong { color: #F8FAFC; }
+  .info-list li::before { content: "▪ "; color: #38BDF8; font-weight: 700; }
+  .f-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .f-btn {
+    border: 1px solid rgba(255,255,255,0.12);
+    background: #131926;
+    color: #CBD5E1;
+    padding: 8px 13px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .f-btn:hover { border-color: #38BDF8; color: #38BDF8; }
+  .f-btn-primary { background: #38BDF8; border-color: #38BDF8; color: #0B0F17; }
+  .f-btn-primary:hover { background: #7DD3FC; color: #0B0F17; }
+
+  .map-card {
+    position: relative;
+    background: #0B0F17;
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 18px;
+    overflow: hidden;
+    min-height: 300px;
+  }
+  .map-iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+    border: 0;
+    filter: invert(90%) hue-rotate(180deg) brightness(92%) contrast(92%);
+  }
+  .map-pill {
+    position: absolute;
+    bottom: 14px;
+    right: 14px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(11, 15, 23, 0.92);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    color: #7DD3FC;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    backdrop-filter: blur(8px);
+  }
+  .map-pill:hover { background: #38BDF8; color: #0B0F17; }
+
+  .copyright-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 20px;
+    border-radius: 14px;
+    background: rgba(11, 15, 23, 0.92);
+    border: 1px solid rgba(255,255,255,0.08);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: #94A3B8;
+  }
+  .cp-links { display: flex; gap: 16px; }
+  .cp-links a { color: #7DD3FC; text-decoration: none; }
+  .cp-links a:hover { text-decoration: underline; }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #38BDF8;
+    color: #0B0F17;
+    font-weight: 700;
+    font-size: 12.5px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s ease;
+    z-index: 999;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 820px) {
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+
+    
+  .p-banner {
+    background: linear-gradient(145deg, rgba(17, 23, 36, 0.96), rgba(11, 15, 23, 0.98));
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 22px;
+    padding: 36px 32px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .p-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: #38BDF8;
+    margin-bottom: 10px;
+  }
+  .p-title {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 700;
+    color: #F8FAFC;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  .p-desc {
+    max-width: 620px;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: #94A3B8;
+  }
+  .p-right { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+  .kpi-box {
+    background: #131926;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 14px;
+    padding: 12px 18px;
+    text-align: right;
+  }
+  .kpi-num { font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700; color: #38BDF8; }
+  .kpi-lbl { font-size: 12px; color: #CBD5E1; margin-top: 2px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.10);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: #7DD3FC;
+  }
+  @media (max-width: 760px) {
+    .p-banner { padding: 24px 18px; }
+    .p-right { align-items: flex-start; }
+    .kpi-box { text-align: left; }
+  }
+
+  .proj-card {
+    background: #0B0F17;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 18px;
+    padding: 26px 24px;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.25);
+  }
+  .proj-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: #38BDF8;
+    margin-bottom: 8px;
+  }
+  .proj-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #F8FAFC;
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .proj-desc {
+    font-size: 13.5px;
+    line-height: 1.68;
+    color: #CBD5E1;
+    margin-bottom: 14px;
+  }
+  .proj-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 18px;
+  }
+  .proj-list li {
+    font-size: 13px;
+    line-height: 1.55;
+    color: #94A3B8;
+    padding-left: 16px;
+    position: relative;
+  }
+  .proj-list li::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    color: #38BDF8;
+  }
+  .stack-row { display: flex; flex-wrap: wrap; gap: 7px; }
+  .stack-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: #131926;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    color: #7DD3FC;
+  }
+
+      .skills-box {
+        background: #0B0F17;
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 22px;
+        padding: 30px 26px;
+      }
+      .sk-eyebrow {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11.5px;
+        letter-spacing: 0.14em;
+        color: #38BDF8;
+        margin-bottom: 18px;
+      }
+      .sk-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        margin-bottom: 20px;
+      }
+      .sk-card {
+        background: #111724;
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 16px;
+        padding: 16px;
+      }
+      .sk-card h4 { font-size: 14.5px; font-weight: 700; color: #F8FAFC; margin-bottom: 8px; }
+      .sk-card p { font-size: 12.5px; line-height: 1.6; color: #94A3B8; }
+      .cta-box {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 18px 20px;
+        border-radius: 16px;
+        background: rgba(56, 189, 248, 0.08);
+        border: 1px solid rgba(56, 189, 248, 0.25);
+      }
+      .btn-sky {
+        display: inline-flex; align-items: center; gap: 6px;
+        padding: 9px 16px; border-radius: 10px;
+        background: #38BDF8; color: #0B0F17;
+        font-size: 13px; font-weight: 700; text-decoration: none;
+      }
+      .btn-sky:hover { background: #7DD3FC; }
+      .btn-sub {
+        display: inline-flex; align-items: center; gap: 6px;
+        padding: 9px 16px; border-radius: 10px;
+        background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14);
+        color: #F8FAFC; font-size: 13px; font-weight: 600; text-decoration: none;
+      }
+      .btn-sub:hover { border-color: #38BDF8; color: #38BDF8; }
+      @media (max-width: 900px) { .sk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 540px) { .sk-grid { grid-template-columns: 1fr; } }
+    
+  .light-slate-section {
+    background: linear-gradient(180deg, #EFF5FB 0%, #E2ECF6 100%);
+    padding: 40px 20px;
+  }
+  .proj-row {
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 24px;
+    align-items: stretch;
+  }
+  @media (max-width: 860px) {
+    .proj-row { grid-template-columns: 1fr; }
+  }
+
+  </style>
+</head>
+<body>
+  <header class="gs-header">
+    <a href="trang-chu.html" class="gs-brand">
+      <div class="gs-logo">
+        <img src="images/trang-chu-so-mi-trang.jpg" alt="ChiDat.Nexus" />
+      </div>
+      <span class="gs-site-title">ChiDat.Nexus</span>
+    </a>
+    <nav class="gs-nav">
+      <a href="trang-chu.html" class="gs-nav-link">Trang Chủ</a>
+          <a href="gioi-thieu.html" class="gs-nav-link">Giới Thiệu</a>
+          <a href="portfolio.html" class="gs-nav-link active">Portfolio</a>
+          <a href="lien-he.html" class="gs-nav-link">Liên Hệ</a>
+    </nav>
+  </header>
+
+  
+  <section class="bokeh-section">
+    <div class="container">
+      
+<div class="p-banner">
+  <div>
+    <div class="p-eyebrow">PORTFOLIO • SẢN PHẨM &amp; THỰC HÀNH</div>
+    <h1 class="p-title">Dự án &amp; Kỹ năng Chuyên ngành</h1>
+    <p class="p-desc">
+      Tổng hợp các đồ án tiêu biểu của Nguyễn Chí Đạt (LHU • 25CT111) ở cả 4 mảng:
+      Hệ thống IoT nhúng, AI Thị giác máy tính, Website Fullstack và Thiết kế UI/UX — Dựng Video.
+    </p>
+  </div>
+  <div class="p-right">
+    <div class="kpi-box">
+      <div class="kpi-num">04+</div>
+      <div class="kpi-lbl">Dự án Thực hành &amp; Đồ án</div>
+    </div>
+    <div class="badges">
+      <span class="badge">UI/UX &amp; Video</span>
+      <span class="badge">Web Fullstack</span>
+      <span class="badge">IoT &amp; OpenCV</span>
+    </div>
+  </div>
+</div>
+
+    </div>
+  </section>
+
+  <section class="light-slate-section">
+    <div class="container" style="display:flex;flex-direction:column;gap:26px;">
+      
+      <div class="proj-row">
+        <div>
+    <div style="border-radius:18px;overflow:hidden;border:1px solid rgba(15,23,42,0.12);background:#0B0F17;box-shadow:0 16px 36px rgba(15,23,42,0.16);height:100%;display:flex;flex-direction:column;">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#111724;border-bottom:1px solid rgba(255,255,255,0.08);">
+        <div style="display:flex;gap:6px;">
+          <span style="width:10px;height:10px;border-radius:50%;background:#ef4444;display:inline-block;"></span>
+          <span style="width:10px;height:10px;border-radius:50%;background:#eab308;display:inline-block;"></span>
+          <span style="width:10px;height:10px;border-radius:50%;background:#22c55e;display:inline-block;"></span>
+        </div>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#38BDF8;">PROJECT 01 • OPENCV + ESP32</span>
+      </div>
+      <svg viewBox="0 0 540 240" style="width:100%;flex:1;display:block;background:#080D16;">
+        <rect x="18" y="18" width="504" height="204" rx="12" fill="#0F172A" stroke="rgba(56,189,248,0.28)" />
+        <text x="26" y="54" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">// Lane-Keeping PID Pipeline</text>
+        <line x1="26" y1="70" x2="500" y2="70" stroke="rgba(255,255,255,0.08)" />
+        <text x="26" y="105" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)</text><text x="26" y="129" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">edges = cv2.Canny(mask, 50, 150)</text><text x="26" y="153" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">lines = cv2.HoughLinesP(roi, 1, np.pi/180, 40)</text><text x="26" y="177" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">steer = 90 + (kp*err + ki*integral + kd*deriv)</text><text x="26" y="201" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">serial_esp32.write(f'STEER:{steer}')  # PWM Ready</text>
+      </svg>
+    </div>
+    </div>
+        <div>
+<div class="proj-card">
+  <div class="proj-eyebrow">DỰ ÁN 01 • IOT &amp; COMPUTER VISION</div>
+  <h3 class="proj-title">Xe ô tô tự hành chạy theo làn đường</h3>
+  <p class="proj-desc">Mô hình xe IoT nhận diện vạch kẻ đường theo thời gian thực bằng camera (ROI + Canny Edge + Hough Transform) kết hợp cảm biến siêu âm HC-SR04 và bộ điều khiển PID điều chỉnh góc lái &amp; tốc độ PWM qua ESP32.</p>
+  <ul class="proj-list">
+    <li>Xử lý ảnh OpenCV phát hiện hai vạch làn đường ổn định dưới nhiều góc sáng.</li>
+    <li>Thuật toán PID tự động giữ làn mượt mà khi vào cua và phanh khẩn cấp trước vật cản.</li>
+    <li>Truyền nhận tín hiệu nối tiếp giữa Python Vision và vi điều khiển ESP32 / Arduino.</li>
+  </ul>
+  <div class="stack-row">
+    <span class="stack-pill">Python</span>
+    <span class="stack-pill">OpenCV</span>
+    <span class="stack-pill">ESP32 / Arduino</span>
+    <span class="stack-pill">PID Control</span>
+    <span class="stack-pill">HC-SR04</span>
+  </div>
+</div>
+</div>
+      </div>
+    
+      <div class="proj-row">
+        <div>
+    <div style="border-radius:18px;overflow:hidden;border:1px solid rgba(15,23,42,0.12);background:#0B0F17;box-shadow:0 16px 36px rgba(15,23,42,0.16);height:100%;display:flex;flex-direction:column;">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#111724;border-bottom:1px solid rgba(255,255,255,0.08);">
+        <div style="display:flex;gap:6px;">
+          <span style="width:10px;height:10px;border-radius:50%;background:#ef4444;display:inline-block;"></span>
+          <span style="width:10px;height:10px;border-radius:50%;background:#eab308;display:inline-block;"></span>
+          <span style="width:10px;height:10px;border-radius:50%;background:#22c55e;display:inline-block;"></span>
+        </div>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#38BDF8;">PROJECT 02 • YOLOv8 + OCR</span>
+      </div>
+      <svg viewBox="0 0 540 240" style="width:100%;flex:1;display:block;background:#080D16;">
+        <rect x="18" y="18" width="504" height="204" rx="12" fill="#0F172A" stroke="rgba(56,189,248,0.28)" />
+        <text x="26" y="54" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">// Smart Traffic Violation ANPR</text>
+        <line x1="26" y1="70" x2="500" y2="70" stroke="rgba(255,255,255,0.08)" />
+        <text x="26" y="105" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">if light_state == 'RED' and bbox.y2 < stop_line_y:</text><text x="26" y="129" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">    plate_crop = frame[py1:py2, px1:px2]</text><text x="26" y="153" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">    plate_text = ocr_reader.read_plate(plate_crop)</text><text x="26" y="177" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">    api.post('/violations', plate=plate_text)</text><text x="26" y="201" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">    # Status: 201 Evidence Archived</text>
+      </svg>
+    </div>
+    </div>
+        <div>
+<div class="proj-card">
+  <div class="proj-eyebrow">DỰ ÁN 02 • AI &amp; SMART IOT</div>
+  <h3 class="proj-title">Hệ thống Camera phạt nguội thông minh</h3>
+  <p class="proj-desc">Hệ thống AI &amp; Thị giác máy tính phát hiện phương tiện vượt đèn đỏ hoặc sai làn, tự động cắt vùng biển số, nhận diện ký tự Việt Nam (ANPR / OCR) và đồng bộ bằng chứng về Dashboard quản lý.</p>
+  <ul class="proj-list">
+    <li>Nhận diện trạng thái đèn tín hiệu &amp; theo dõi quỹ đạo phương tiện vượt vạch dừng.</li>
+    <li>Cắt vùng biển số xe, cân chỉnh phối cảnh và đọc ký tự tự động bằng EasyOCR.</li>
+    <li>Lưu trữ snapshot vi phạm, timestamp và mã biển số qua REST API.</li>
+  </ul>
+  <div class="stack-row">
+    <span class="stack-pill">YOLOv8</span>
+    <span class="stack-pill">OpenCV</span>
+    <span class="stack-pill">EasyOCR</span>
+    <span class="stack-pill">FastAPI / Node</span>
+    <span class="stack-pill">IoT Trigger</span>
+  </div>
+</div>
+</div>
+      </div>
+    
+      <div class="proj-row">
+        <div>
+    <div style="border-radius:18px;overflow:hidden;border:1px solid rgba(15,23,42,0.12);background:#0B0F17;box-shadow:0 16px 36px rgba(15,23,42,0.16);height:100%;display:flex;flex-direction:column;">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#111724;border-bottom:1px solid rgba(255,255,255,0.08);">
+        <div style="display:flex;gap:6px;">
+          <span style="width:10px;height:10px;border-radius:50%;background:#ef4444;display:inline-block;"></span>
+          <span style="width:10px;height:10px;border-radius:50%;background:#eab308;display:inline-block;"></span>
+          <span style="width:10px;height:10px;border-radius:50%;background:#22c55e;display:inline-block;"></span>
+        </div>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#38BDF8;">PROJECT 03 • REACT + NODE</span>
+      </div>
+      <svg viewBox="0 0 540 240" style="width:100%;flex:1;display:block;background:#080D16;">
+        <rect x="18" y="18" width="504" height="204" rx="12" fill="#0F172A" stroke="rgba(56,189,248,0.28)" />
+        <text x="26" y="54" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">// Fullstack REST API & JWT Auth</text>
+        <line x1="26" y1="70" x2="500" y2="70" stroke="rgba(255,255,255,0.08)" />
+        <text x="26" y="105" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">router.get('/records', verifyJWT, async (req, res) => {</text><text x="26" y="129" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">  const items = await RecordModel.find(filter)</text><text x="26" y="153" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">    .sort({ createdAt: -1 }).limit(50);</text><text x="26" y="177" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">  return res.json({ ok: true, data: items });</text><text x="26" y="201" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">}); // Responsive Tailwind UI + SQL/MongoDB</text>
+      </svg>
+    </div>
+    </div>
+        <div>
+<div class="proj-card">
+  <div class="proj-eyebrow">DỰ ÁN 03 • WEBSITE FULLSTACK</div>
+  <h3 class="proj-title">Hệ thống Web Fullstack &amp; REST API Dashboard</h3>
+  <p class="proj-desc">Nền tảng website quản lý dữ liệu theo thời gian thực gồm giao diện Frontend Responsive hiện đại kết nối Backend Node.js/Express chuẩn RESTful, xác thực JWT và lưu trữ cơ sở dữ liệu.</p>
+  <ul class="proj-list">
+    <li>Frontend xây dựng theo kiến trúc component tái sử dụng, tối ưu UX trên desktop &amp; mobile.</li>
+    <li>Backend REST API bảo mật với JWT Auth, phân quyền và validate dữ liệu đầu vào.</li>
+    <li>Đồng bộ CRUD tức thời với cơ sở dữ liệu MongoDB / SQL và xuất báo cáo.</li>
+  </ul>
+  <div class="stack-row">
+    <span class="stack-pill">React / Tailwind</span>
+    <span class="stack-pill">Node.js / Express</span>
+    <span class="stack-pill">REST API</span>
+    <span class="stack-pill">MongoDB / SQL</span>
+    <span class="stack-pill">JWT Auth</span>
+  </div>
+</div>
+</div>
+      </div>
+    
+      <div class="proj-row">
+        <div>
+    <div style="border-radius:18px;overflow:hidden;border:1px solid rgba(15,23,42,0.12);background:#0B0F17;box-shadow:0 16px 36px rgba(15,23,42,0.16);height:100%;display:flex;flex-direction:column;">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#111724;border-bottom:1px solid rgba(255,255,255,0.08);">
+        <div style="display:flex;gap:6px;">
+          <span style="width:10px;height:10px;border-radius:50%;background:#ef4444;display:inline-block;"></span>
+          <span style="width:10px;height:10px;border-radius:50%;background:#eab308;display:inline-block;"></span>
+          <span style="width:10px;height:10px;border-radius:50%;background:#22c55e;display:inline-block;"></span>
+        </div>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#38BDF8;">PROJECT 04 • FIGMA + PREMIERE</span>
+      </div>
+      <svg viewBox="0 0 540 240" style="width:100%;flex:1;display:block;background:#080D16;">
+        <rect x="18" y="18" width="504" height="204" rx="12" fill="#0F172A" stroke="rgba(56,189,248,0.28)" />
+        <text x="26" y="54" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">// Design System & Video Workflow</text>
+        <line x1="26" y1="70" x2="500" y2="70" stroke="rgba(255,255,255,0.08)" />
+        <text x="26" y="105" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">Theme : #0B0F17 Dark Canvas + #38BDF8 Sky Accent</text><text x="26" y="129" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">Type  : Be Vietnam Pro + JetBrains Mono + Serif</text><text x="26" y="153" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">Grid  : 12-Col Desktop (1440px) & Mobile (390px)</text><text x="26" y="177" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">Media : Premiere Pro Cut + Color Grading + AfterFX</text><text x="26" y="201" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">Status: Figma Prototype & Export Ready</text>
+      </svg>
+    </div>
+    </div>
+        <div>
+<div class="proj-card">
+  <div class="proj-eyebrow">DỰ ÁN 04 • THIẾT KẾ UI/UX &amp; MEDIA</div>
+  <h3 class="proj-title">Hệ thống Thiết kế Giao diện &amp; Dựng Video Truyền thông</h3>
+  <p class="proj-desc">Thiết kế Prototype chuẩn UI/UX trên Figma với hệ thống Dark Mode (#0B0F17 / #38BDF8), kết hợp xử lý đồ họa Photoshop/Illustrator và dựng video bài giảng/sự kiện trên Premiere Pro &amp; CapCut.</p>
+  <ul class="proj-list">
+    <li>Xây dựng Wireframe, Design System 12 cột và nguyên mẫu tương tác trực quan trên Figma.</li>
+    <li>Thiết kế ấn phẩm truyền thông, banner và bộ nhận diện hình ảnh đồng bộ.</li>
+    <li>Cắt ghép video theo nhịp điệu âm thanh, Motion Graphics và Color Grading.</li>
+  </ul>
+  <div class="stack-row">
+    <span class="stack-pill">Figma UI/UX</span>
+    <span class="stack-pill">Photoshop / Ai</span>
+    <span class="stack-pill">Premiere Pro</span>
+    <span class="stack-pill">After Effects</span>
+    <span class="stack-pill">CapCut</span>
+  </div>
+</div>
+</div>
+      </div>
+    
+      
+    <div class="skills-box">
+      <div class="sk-eyebrow">KỸ NĂNG &amp; CÔNG CỤ SỬ DỤNG</div>
+      <div class="sk-grid">
+        <div class="sk-card">
+          <h4>Thiết kế UI/UX &amp; Đồ họa</h4>
+          <p>Figma Wireframing, Prototyping, Adobe Photoshop, Illustrator, Canva &amp; Visual Branding.</p>
+        </div>
+        <div class="sk-card">
+          <h4>Dựng Video &amp; Motion</h4>
+          <p>Premiere Pro, After Effects, CapCut, cắt ghép nhịp điệu &amp; Color Grading.</p>
+        </div>
+        <div class="sk-card">
+          <h4>Website Fullstack</h4>
+          <p>HTML5/CSS3, React, Tailwind CSS, Three.js, Node.js/Express REST API &amp; SQL/MongoDB.</p>
+        </div>
+        <div class="sk-card">
+          <h4>IoT &amp; Computer Vision</h4>
+          <p>ESP32, Arduino IDE, cảm biến siêu âm/IR, Python, OpenCV &amp; YOLOv8/EasyOCR.</p>
+        </div>
+      </div>
+
+      <div class="cta-box">
+        <div>
+          <strong style="font-size:15.5px;color:#F8FAFC;">Xem toàn bộ mã nguồn trên GitHub</strong>
+          <p style="font-size:12.5px;color:#94A3B8;margin-top:3px;">Theo dõi các repository và dự án cập nhật liên tục tại Datnguyen1706.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a href="https://github.com/Datnguyen1706" target="_blank" rel="noopener noreferrer" class="btn-sky">Mở GitHub ↗</a>
+          <a href="gioi-thieu.html" target="_top" class="btn-sub">Về trang Giới thiệu</a>
+        </div>
+      </div>
+    </div>
+    
+    </div>
+  </section>
+
+
+  <div class="bokeh-section">
+    
+<footer class="footer-shell">
+  <div class="contact-divider">
+    <div class="c-line"></div>
+    <div class="c-pill">
+      <span class="radar"></span>
+      <span>LIÊN HỆ &amp; VỊ TRÍ</span>
+      <span>⌄</span>
+    </div>
+    <div class="c-line right"></div>
+  </div>
+
+  <div class="footer-grid">
+    <div class="info-card">
+      <div>
+        <h3>Trường Đại học Lạc Hồng – Cơ sở 1</h3>
+        <p class="info-sub">Nơi học tập, nghiên cứu thực hành công nghệ và phát triển các dự án cá nhân cùng tập thể lớp 25CT111.</p>
+        <ul class="info-list">
+          <li><strong>Địa chỉ:</strong> Số 10, Huỳnh Văn Nghệ, P. Bửu Long, TP. Biên Hòa, tỉnh Đồng Nai</li>
+          <li><strong>Thông tin sinh viên:</strong> Nguyễn Chí Đạt – MSSV: 125000004 (Lớp 25CT111)</li>
+          <li><strong>Đơn vị:</strong> Khoa Công nghệ Thông tin – Trường Đại học Lạc Hồng</li>
+          <li><strong>Email:</strong> <span style="color:#38BDF8;">lenguyenthanhdat356@gmail.com</span></li>
+          <li><strong>Điện thoại / Zalo:</strong> <span style="color:#38BDF8;">0773 903 913</span></li>
+        </ul>
+      </div>
+      <div class="f-actions">
+        <a href="tel:0773903913" class="f-btn f-btn-primary">Gọi điện</a>
+        <a href="https://zalo.me/0773903913" target="_blank" rel="noopener noreferrer" class="f-btn">Nhắn Zalo ↗</a>
+        <a href="mailto:lenguyenthanhdat356@gmail.com" class="f-btn">Gửi Email</a>
+        <button type="button" class="f-btn" onclick="copyEmail()">Copy Email</button>
+      </div>
+    </div>
+
+    <div class="map-card">
+      <iframe
+        class="map-iframe"
+        title="Bản đồ Đại học Lạc Hồng Cơ sở 1"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=%C4%90%E1%BA%A1i+h%E1%BB%8Dc+L%E1%BA%A1c+H%E1%BB%93ng+C%C6%A1+s%E1%BB%9F+1,+Bi%C3%AAn+H%C3%B2a&t=&z=16&ie=UTF8&iwloc=&output=embed">
+      </iframe>
+      <a href="https://maps.google.com/?q=Đại+học+Lạc+Hồng+Cơ+sở+1,+Biên+Hòa,+Đồng+Nai" target="_blank" rel="noopener noreferrer" class="map-pill">Mở Google Maps ↗</a>
+    </div>
+  </div>
+
+  <div class="copyright-bar">
+    <span>© 2026 ChiDat.Nexus • Nguyễn Chí Đạt</span>
+    <div class="cp-links">
+      <a href="https://github.com/Datnguyen1706" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="mailto:lenguyenthanhdat356@gmail.com">Email</a>
+      <a href="https://zalo.me/0773903913" target="_blank" rel="noopener noreferrer">Zalo</a>
+    </div>
+  </div>
+</footer>
+<div id="toast" class="toast">Đã sao chép: lenguyenthanhdat356@gmail.com</div>
+
+  </div>
+  
+<script>
+  function copyEmail() {
+    navigator.clipboard && navigator.clipboard.writeText('lenguyenthanhdat356@gmail.com');
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  }
+</script>
+
+  
+</body>
+</html>
