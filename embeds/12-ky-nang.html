@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kỹ Năng • ChiDat.Nexus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: transparent;
+      color: #F8FAFC;
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    
+  .skp-wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+  .skp-banner {
+    background: linear-gradient(145deg, rgba(17, 23, 36, 0.96), rgba(11, 15, 23, 0.98));
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 22px;
+    padding: 32px 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .skp-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #38BDF8; margin-bottom: 8px; }
+  .skp-title { font-family: 'Times New Roman', Times, serif; font-size: clamp(26px, 4vw, 38px); font-weight: 700; color: #F8FAFC; line-height: 1.15; margin-bottom: 10px; }
+  .skp-sub { max-width: 600px; font-size: 14px; line-height: 1.65; color: #94A3B8; }
+  .skp-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .skp-card {
+    background: rgba(11, 15, 23, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 20px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .skp-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .skp-head h3 { font-size: 17px; font-weight: 700; color: #38BDF8; }
+  .skp-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: #7DD3FC;
+  }
+  .tools-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; text-align: center; }
+  .tool-tile {
+    background: #131926;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 10px 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #CBD5E1;
+  }
+  .tool-tile strong { display: block; font-size: 14px; color: #38BDF8; margin-bottom: 3px; }
+  .bar-row { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: #E2E8F0; }
+  .bar-lbl { display: flex; justify-content: space-between; }
+  .bar-lbl span:last-child { font-family: 'JetBrains Mono', monospace; color: #38BDF8; }
+  .bar-track { height: 8px; border-radius: 999px; background: #131926; border: 1px solid rgba(255,255,255,0.08); overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #0EA5E9, #38BDF8, #7DD3FC); }
+  .soft-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .soft-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: #131926;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    color: #CBD5E1;
+  }
+  @media (max-width: 820px) {
+    .skp-grid-2 { grid-template-columns: 1fr; }
+    .tools-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  </style>
+</head>
+<body>
+
+<div class="skp-wrap">
+  <div class="skp-banner">
+    <div>
+      <div class="skp-eyebrow">03 / SKILLS &amp; CERTIFICATIONS</div>
+      <h1 class="skp-title">Kỹ năng &amp; Chứng chỉ</h1>
+      <p class="skp-sub">Sự giao thoa giữa sáng tạo thị giác (UI/UX &amp; Video) và kỹ thuật lập trình phần mềm Fullstack — phần cứng nhúng IoT &amp; Computer Vision.</p>
+    </div>
+    <span class="skp-tag">04 LĨNH VỰC CHUYÊN MÔN</span>
+  </div>
+
+  <div class="skp-grid-2">
+    <div class="skp-card">
+      <div class="skp-head"><h3>Thiết kế (UI/UX &amp; Graphic Design)</h3><span class="skp-tag">Design</span></div>
+      <div class="tools-4">
+        <div class="tool-tile"><strong>Fg</strong>Figma</div>
+        <div class="tool-tile"><strong>Ps</strong>Photoshop</div>
+        <div class="tool-tile"><strong>Ai</strong>Illustrator</div>
+        <div class="tool-tile"><strong>Cn</strong>Canva</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-lbl"><span>UI/UX Prototyping &amp; Wireframing</span><span>90%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:90%"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-lbl"><span>Graphic Design &amp; Visual Branding</span><span>88%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:88%"></div></div>
+      </div>
+    </div>
+
+    <div class="skp-card">
+      <div class="skp-head"><h3>Dựng video (Video Editing)</h3><span class="skp-tag">Motion</span></div>
+      <div class="tools-4">
+        <div class="tool-tile"><strong>Pr</strong>Premiere</div>
+        <div class="tool-tile"><strong>Ae</strong>AfterFX</div>
+        <div class="tool-tile"><strong>Cc</strong>CapCut</div>
+        <div class="tool-tile"><strong>Da</strong>Coloring</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-lbl"><span>Video Cutting, Rhythm &amp; Storytelling</span><span>89%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:89%"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-lbl"><span>Motion Graphics &amp; Color Grading</span><span>82%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:82%"></div></div>
+      </div>
+    </div>
+
+    <div class="skp-card">
+      <div class="skp-head"><h3>Lập trình Website Frontend &amp; Backend</h3><span class="skp-tag">Fullstack</span></div>
+      <div class="tools-4">
+        <div class="tool-tile"><strong>JS</strong>HTML/JS</div>
+        <div class="tool-tile"><strong>Re</strong>React/TW</div>
+        <div class="tool-tile"><strong>Nd</strong>Node.js</div>
+        <div class="tool-tile"><strong>DB</strong>SQL/Mongo</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-lbl"><span>Frontend (React, Tailwind CSS, Three.js)</span><span>92%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:92%"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-lbl"><span>Backend REST API (Node.js, Python, SQL)</span><span>86%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:86%"></div></div>
+      </div>
+    </div>
+
+    <div class="skp-card">
+      <div class="skp-head"><h3>IoT (Vi điều khiển, Cảm biến, Xử lý ảnh)</h3><span class="skp-tag">IoT / AI</span></div>
+      <div class="tools-4">
+        <div class="tool-tile"><strong>ESP</strong>ESP32</div>
+        <div class="tool-tile"><strong>Ard</strong>Arduino</div>
+        <div class="tool-tile"><strong>CV</strong>OpenCV</div>
+        <div class="tool-tile"><strong>IoT</strong>Sensors</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-lbl"><span>Embedded Systems &amp; Sensor Integration</span><span>88%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:88%"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-lbl"><span>Computer Vision &amp; Smart Automation</span><span>85%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:85%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="skp-grid-2">
+    <div class="skp-card">
+      <div class="skp-head"><h3>Kỹ năng mềm &amp; Phối hợp nhóm</h3><span class="skp-tag">Soft Skills</span></div>
+      <div class="soft-row">
+        <span class="soft-pill">Giải quyết vấn đề</span>
+        <span class="soft-pill">Làm việc nhóm &amp; Git Flow</span>
+        <span class="soft-pill">Tư duy thẩm mỹ &amp; Sáng tạo</span>
+        <span class="soft-pill">Tự học &amp; Nghiên cứu công nghệ</span>
+        <span class="soft-pill">Quản lý thời gian</span>
+      </div>
+    </div>
+
+    <div class="skp-card">
+      <div class="skp-head"><h3>Chứng chỉ &amp; Nền tảng</h3><span class="skp-tag">Certifications</span></div>
+      <p style="font-size:13.5px;color:#CBD5E1;line-height:1.65;">
+        <strong style="color:#F8FAFC;">• Chứng chỉ Tin học:</strong> Ứng dụng Công nghệ Thông tin chuẩn Quốc gia &amp; xử lý dữ liệu.<br/>
+        <strong style="color:#F8FAFC;">• Chứng chỉ Ngoại ngữ:</strong> Tiếng Anh giao tiếp &amp; đọc hiểu tài liệu kỹ thuật CNTT chuyên ngành.
+      </p>
+    </div>
+  </div>
+</div>
+
+
+</body>
+</html>

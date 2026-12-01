@@ -26,6 +26,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 16px;
       padding: 0 24px;
       font-family: 'Lato', sans-serif;
     }
@@ -35,6 +36,7 @@
       gap: 12px;
       text-decoration: none;
       color: #212121;
+      flex-shrink: 0;
     }
     .gs-logo {
       width: 36px;
@@ -49,13 +51,15 @@
     }
     .gs-logo img { width: 100%; height: 100%; object-fit: cover; }
     .gs-site-title { font-size: 19px; font-weight: 400; letter-spacing: -0.01em; color: #212121; }
-    .gs-nav { display: flex; align-items: center; gap: 22px; }
+    .gs-nav { display: flex; align-items: center; gap: 18px; overflow-x: auto; scrollbar-width: none; }
+    .gs-nav::-webkit-scrollbar { display: none; }
     .gs-nav-link {
       text-decoration: none;
       color: #334155;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 400;
       padding: 6px 2px;
+      white-space: nowrap;
       transition: color 0.15s;
     }
     .gs-nav-link:hover { color: #226E93; }
@@ -98,11 +102,11 @@
       padding: 26px 20px;
     }
     .native-btn-row {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
+      gap: 14px;
     }
     .native-blue-btn {
       display: block;
@@ -293,7 +297,10 @@
     <nav class="gs-nav">
       <a href="trang-chu.html" class="gs-nav-link">Trang Chủ</a>
           <a href="gioi-thieu.html" class="gs-nav-link">Giới Thiệu</a>
-          <a href="portfolio.html" class="gs-nav-link">Portfolio</a>
+          <a href="ky-nang.html" class="gs-nav-link">Kỹ Năng</a>
+          <a href="du-an.html" class="gs-nav-link">Dự Án</a>
+          <a href="kinh-nghiem.html" class="gs-nav-link">Kinh Nghiệm</a>
+          <a href="blog.html" class="gs-nav-link">Blog</a>
           <a href="lien-he.html" class="gs-nav-link active">Liên Hệ</a>
     </nav>
   </header>

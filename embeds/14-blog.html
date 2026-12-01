@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog • ChiDat.Nexus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: transparent;
+      color: #F8FAFC;
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    
+  .blog-wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+  .blog-banner {
+    background: linear-gradient(145deg, rgba(17, 23, 36, 0.96), rgba(11, 15, 23, 0.98));
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 22px;
+    padding: 32px 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .blog-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #38BDF8; margin-bottom: 8px; }
+  .blog-title { font-family: 'Times New Roman', Times, serif; font-size: clamp(26px, 4vw, 38px); font-weight: 700; color: #F8FAFC; line-height: 1.15; margin-bottom: 10px; }
+  .blog-sub { max-width: 620px; font-size: 14px; line-height: 1.65; color: #94A3B8; }
+  .blog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .post-card {
+    background: rgba(11, 15, 23, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 18px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .post-card:hover { transform: translateY(-3px); border-color: rgba(56, 189, 248, 0.45); }
+  .post-meta { display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #38BDF8; margin-bottom: 8px; }
+  .post-card h3 { font-size: 17px; font-weight: 700; color: #F8FAFC; line-height: 1.35; margin-bottom: 8px; }
+  .post-card p { font-size: 13px; line-height: 1.65; color: #94A3B8; }
+  .read-btn {
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    background: rgba(56, 189, 248, 0.10);
+    color: #7DD3FC;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+  }
+  .read-btn:hover { background: #38BDF8; color: #0B0F17; }
+  .note-panel {
+    background: rgba(17, 23, 36, 0.94);
+    border: 1px dashed rgba(56, 189, 248, 0.35);
+    border-radius: 18px;
+    padding: 22px 24px;
+  }
+  .blog-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.8);
+    backdrop-filter: blur(6px);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .blog-modal.open { display: flex; }
+  .blog-modal-box {
+    max-width: 580px;
+    width: 100%;
+    background: #111724;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    border-radius: 20px;
+    padding: 26px;
+  }
+  @media (max-width: 860px) { .blog-grid { grid-template-columns: 1fr; } }
+
+  </style>
+</head>
+<body>
+
+<div class="blog-wrap">
+  <div class="blog-banner">
+    <div>
+      <div class="blog-eyebrow">06 / BLOG &amp; GÓC CHIA SẺ</div>
+      <h1 class="blog-title">Blog &amp; Triết lý Học tập</h1>
+      <p class="blog-sub">Nơi lưu lại những ghi chép kỹ thuật, kinh nghiệm thực hành Lab IoT / Web Fullstack tại LHU và góc nhìn cá nhân trên hành trình phát triển bản thân.</p>
+    </div>
+    <span style="font-family:'JetBrains Mono',monospace;font-size:11px;padding:6px 12px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);color:#7DD3FC;">ChiDat.Nexus Journal</span>
+  </div>
+
+  <div class="blog-grid">
+    <article class="post-card">
+      <div>
+        <div class="post-meta"><span>IOT &amp; OPENCV</span><span>2026</span></div>
+        <h3>Từ vạch kẻ đường tới góc lái PID trên xe tự hành ESP32</h3>
+        <p>Chia sẻ cách kết hợp ROI + Canny Edge + Hough Transform trong OpenCV để giữ làn ổn định ngay cả khi ánh sáng phòng lab thay đổi.</p>
+      </div>
+      <button type="button" class="read-btn" onclick="openPost('Từ vạch kẻ đường tới góc lái PID trên xe tự hành ESP32', 'Trong bài toán xe tự hành mô hình, bước quan trọng nhất là lọc nhiễu ánh sáng trước khi tìm biên làn đường. Khi chuyển sang không gian màu HSV và giới hạn vùng ROI nửa dưới khung hình, đường đi trở nên ổn định hơn nhiều. Kết hợp bộ điều khiển PID (Kp, Ki, Kd) gửi qua Serial xuống ESP32 giúp xe ôm cua mượt thay vì giật cục.')">Đọc ghi chú →</button>
+    </article>
+
+    <article class="post-card">
+      <div>
+        <div class="post-meta"><span>UI/UX &amp; WEB</span><span>2026</span></div>
+        <h3>Thiết kế Dark Mode tối giản cho Portfolio sinh viên IT</h3>
+        <p>Cách lựa chọn bảng màu nền #0B0F17 kết hợp sắc xanh #38BDF8 và typography Be Vietnam Pro + JetBrains Mono để giữ giao diện sạch, dễ đọc.</p>
+      </div>
+      <button type="button" class="read-btn" onclick="openPost('Thiết kế Dark Mode tối giản cho Portfolio sinh viên IT', 'Một trang CV/Portfolio tốt cần giúp giảng viên hoặc nhà tuyển dụng nắm được thế mạnh trong 10 giây đầu tiên. Sử dụng nền tối #0B0F17 có độ tương phản dịu mắt, chia rõ lưới thẻ dự án và dùng font monospace cho thẻ công nghệ sẽ tạo cảm giác chuyên nghiệp, hiện đại mà không rối mắt.')">Đọc ghi chú →</button>
+    </article>
+
+    <article class="post-card">
+      <div>
+        <div class="post-meta"><span>QUAN ĐIỂM SỐNG</span><span>LHU • 25CT111</span></div>
+        <h3>“Không ngừng học hỏi, không ngừng hoàn thiện bản thân”</h3>
+        <p>Mỗi lỗi biên dịch hay mỗi lần thử nghiệm phần cứng thất bại đều là bước đệm giúp kỹ năng hoàn thiện hơn từng ngày.</p>
+      </div>
+      <button type="button" class="read-btn" onclick="openPost('Không ngừng học hỏi, không ngừng hoàn thiện bản thân', 'Tại môi trường học tập ở Đại học Lạc Hồng (lớp 25CT111), việc kết hợp kiến thức nền trên lớp với tự tay làm đồ án thực tế giúp mình hiểu sâu hơn bản chất vấn đề: từ mạch cảm biến, dòng code xử lý ảnh đến cách trình bày giao diện sản phẩm hoàn chỉnh.')">Đọc ghi chú →</button>
+    </article>
+  </div>
+
+  <div class="note-panel">
+    <div class="blog-eyebrow" style="margin-bottom:6px;">PERSONAL NOTES • TÙY CHỈNH</div>
+    <h4 style="font-size:16px;color:#F8FAFC;margin-bottom:6px;">Triết lý sống &amp; Nhật ký cập nhật</h4>
+    <p style="font-size:13.5px;line-height:1.7;color:#CBD5E1;">
+      Mục này giữ cấu trúc chuẩn để bạn có thể chèn thêm bài viết mới hoặc tự điền phần triết lý sống riêng trực tiếp trên Google Sites.
+    </p>
+  </div>
+</div>
+
+<div id="blog-modal" class="blog-modal" onclick="if(event.target===this)closePost()">
+  <div class="blog-modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px;">
+      <h3 id="bm-title" style="font-size:18px;color:#38BDF8;line-height:1.35;"></h3>
+      <button type="button" onclick="closePost()" style="background:rgba(255,255,255,0.08);border:none;color:#F8FAFC;width:32px;height:32px;border-radius:8px;font-size:18px;cursor:pointer;flex-shrink:0;">×</button>
+    </div>
+    <p id="bm-body" style="font-size:14px;line-height:1.75;color:#CBD5E1;"></p>
+  </div>
+</div>
+
+
+<script>
+  function openPost(title, body) {
+    document.getElementById('bm-title').textContent = title;
+    document.getElementById('bm-body').textContent = body;
+    document.getElementById('blog-modal').classList.add('open');
+  }
+  function closePost() {
+    document.getElementById('blog-modal').classList.remove('open');
+  }
+</script>
+
+</body>
+</html>
