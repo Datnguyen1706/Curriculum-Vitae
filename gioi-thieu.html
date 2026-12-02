@@ -587,6 +587,10 @@
     .dd-section { padding: 20px 16px; }
   }
 
+  .grid-4-hobbies { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 960px) { .grid-4-hobbies { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .grid-4-hobbies { grid-template-columns: 1fr; } }
+
   </style>
 </head>
 <body>
@@ -611,8 +615,8 @@
   
   <section class="bokeh-section">
     <div class="container split-2">
-      <div class="photo-frame">
-        <img src="images/gioi-thieu-cafe.jpg" alt="Nguyễn Chí Đạt — Quán cà phê" />
+      <div class="photo-frame" style="min-height: 520px;">
+        <img src="images/gioi-thieu-so-mi.jpg" alt="Nguyễn Chí Đạt — Sơ mi trắng Studio" />
       </div>
       <div>
         
@@ -662,6 +666,45 @@
   </section>
 
   <section class="bokeh-section" style="padding-top: 0;">
+    
+  <div class="dd-wrap" style="margin-bottom:28px;">
+    <section class="dd-section">
+      <div class="sec-eyebrow">HỌC VẤN • EDUCATION</div>
+      <h3 class="sec-title">Học vấn</h3>
+      <ul style="list-style:disc;padding-left:20px;color:#CBD5E1;font-size:14.5px;line-height:1.85;">
+        <li>Đã hoàn thành chương trình học Tiểu học, THCS, THPT tại <strong>Lê Quý Đôn - Quyết Thắng</strong> với kết quả trung bình ở mức khá.</li>
+        <li>Hiện tại tôi đang học ngành <strong>Công nghệ Thông tin</strong> tại <strong>Đại học Lạc Hồng</strong> (Lớp 25CT111), với kết quả trung bình hàng năm khoảng <strong>7,5đ</strong>.</li>
+      </ul>
+    </section>
+
+    <section class="dd-section">
+      <div class="sec-eyebrow">CAREER HOBBIES • ĐAM MÊ NGHỀ NGHIỆP</div>
+      <h3 class="sec-title">Sở thích gắn liền với nghề nghiệp</h3>
+      <div class="grid-4-hobbies">
+        <div class="card-dark">
+          <div class="layer-tag">01 / IOT DIY</div>
+          <h4>Lắp mạch &amp; Cảm biến</h4>
+          <p>Thử nghiệm ESP32, cảm biến PIR/siêu âm cho đèn đường thông minh &amp; xe mô hình.</p>
+        </div>
+        <div class="card-dark">
+          <div class="layer-tag">02 / UI/UX DESIGN</div>
+          <h4>Thiết kế Giao diện</h4>
+          <p>Nghiên cứu bố cục Dark Mode, Typography và dựng Prototype trên Figma.</p>
+        </div>
+        <div class="card-dark">
+          <div class="layer-tag">03 / MEDIA</div>
+          <h4>Dựng Video &amp; Color</h4>
+          <p>Biên tập Premiere Pro, CapCut, đồng bộ nhịp âm thanh &amp; chỉnh màu.</p>
+        </div>
+        <div class="card-dark">
+          <div class="layer-tag">04 / AI &amp; WEB</div>
+          <h4>OpenCV &amp; Web App</h4>
+          <p>Thử nghiệm xử lý ảnh Python OpenCV và công cụ quản lý công việc JS.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
     
 <div class="dd-wrap">
   <!-- 01 / CÂU CHUYỆN -->

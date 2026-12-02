@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hệ thống Thiết kế Giao diện &amp; Dựng Video Truyền thông • ChiDat.Nexus</title>
+  <title>Hệ thống Camera phạt nguội thông minh • ChiDat.Nexus</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
@@ -24,6 +24,10 @@
     border-radius: 18px;
     padding: 26px 24px;
     box-shadow: 0 18px 40px rgba(15, 23, 42, 0.25);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
   }
   .proj-eyebrow {
     font-family: 'JetBrains Mono', monospace;
@@ -36,7 +40,7 @@
     font-size: 20px;
     font-weight: 800;
     color: #F8FAFC;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
     line-height: 1.3;
   }
   .proj-desc {
@@ -49,21 +53,23 @@
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 7px;
-    margin-bottom: 18px;
+    gap: 9px;
+    margin-bottom: 16px;
   }
   .proj-list li {
     font-size: 13px;
-    line-height: 1.55;
-    color: #94A3B8;
+    line-height: 1.6;
+    color: #CBD5E1;
     padding-left: 16px;
     position: relative;
   }
+  .proj-list li strong { color: #38BDF8; }
   .proj-list li::before {
-    content: "▸";
+    content: "•";
     position: absolute;
     left: 0;
     color: #38BDF8;
+    font-weight: 700;
   }
   .stack-row { display: flex; flex-wrap: wrap; gap: 7px; }
   .stack-pill {
@@ -75,27 +81,45 @@
     border: 1px solid rgba(56, 189, 248, 0.25);
     color: #7DD3FC;
   }
+  .proj-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .pa-live { color: #34D399; text-decoration: none; }
+  .pa-live:hover { text-decoration: underline; }
+  .pa-git { color: #FBBF24; text-decoration: none; }
+  .pa-git:hover { text-decoration: underline; }
 
   </style>
 </head>
 <body>
 
 <div class="proj-card">
-  <div class="proj-eyebrow">DỰ ÁN 04 • THIẾT KẾ UI/UX &amp; MEDIA</div>
-  <h3 class="proj-title">Hệ thống Thiết kế Giao diện &amp; Dựng Video Truyền thông</h3>
-  <p class="proj-desc">Thiết kế Prototype chuẩn UI/UX trên Figma với hệ thống Dark Mode (#0B0F17 / #38BDF8), kết hợp xử lý đồ họa Photoshop/Illustrator và dựng video bài giảng/sự kiện trên Premiere Pro &amp; CapCut.</p>
-  <ul class="proj-list">
-    <li>Xây dựng Wireframe, Design System 12 cột và nguyên mẫu tương tác trực quan trên Figma.</li>
-    <li>Thiết kế ấn phẩm truyền thông, banner và bộ nhận diện hình ảnh đồng bộ.</li>
-    <li>Cắt ghép video theo nhịp điệu âm thanh, Motion Graphics và Color Grading.</li>
-  </ul>
-  <div class="stack-row">
-    <span class="stack-pill">Figma UI/UX</span>
-    <span class="stack-pill">Photoshop / Ai</span>
-    <span class="stack-pill">Premiere Pro</span>
-    <span class="stack-pill">After Effects</span>
-    <span class="stack-pill">CapCut</span>
+  <div>
+    <div class="proj-eyebrow">DỰ ÁN 04 • AI &amp; SMART IOT</div>
+    <h3 class="proj-title">Hệ thống Camera phạt nguội thông minh</h3>
+    
+    <ul class="proj-list">
+      <li><strong>Vấn đề:</strong> Giám sát thủ công tại nút giao khó bắt kịp xe vượt đèn đỏ và ghi nhận biển số chính xác.</li>
+    <li><strong>Công cụ &amp; Kiến thức áp dụng:</strong> Học &amp; dùng Python, YOLOv8 nhận diện vật thể, OpenCV cắt/khử nhiễu biển số, EasyOCR &amp; FastAPI/Node.js.</li>
+    <li><strong>Quy trình &amp; Giải pháp:</strong> Đồng bộ trạng thái đèn tín hiệu &amp; vạch dừng → cắt ROI biển số → đọc ký tự OCR → đẩy ảnh bằng chứng về Dashboard.</li>
+    <li><strong>Kết quả:</strong> Tự động ghi nhận thời gian, ảnh vi phạm và mã biển số phục vụ tra cứu nhanh.</li>
+    </ul>
+    <div class="stack-row">
+      <span class="stack-pill">YOLOv8</span>
+    <span class="stack-pill">OpenCV</span>
+    <span class="stack-pill">EasyOCR</span>
+    <span class="stack-pill">FastAPI / Node</span>
+    <span class="stack-pill">IoT Trigger</span>
+    </div>
   </div>
+  <div class="proj-actions"><a href="https://github.com/Datnguyen1706" target="_blank" rel="noopener noreferrer" class="pa-git">XEM TRÊN GITHUB →</a></div>
 </div>
 
 

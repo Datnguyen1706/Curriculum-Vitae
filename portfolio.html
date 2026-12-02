@@ -348,6 +348,10 @@
     border-radius: 18px;
     padding: 26px 24px;
     box-shadow: 0 18px 40px rgba(15, 23, 42, 0.25);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
   }
   .proj-eyebrow {
     font-family: 'JetBrains Mono', monospace;
@@ -360,7 +364,7 @@
     font-size: 20px;
     font-weight: 800;
     color: #F8FAFC;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
     line-height: 1.3;
   }
   .proj-desc {
@@ -373,21 +377,23 @@
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 7px;
-    margin-bottom: 18px;
+    gap: 9px;
+    margin-bottom: 16px;
   }
   .proj-list li {
     font-size: 13px;
-    line-height: 1.55;
-    color: #94A3B8;
+    line-height: 1.6;
+    color: #CBD5E1;
     padding-left: 16px;
     position: relative;
   }
+  .proj-list li strong { color: #38BDF8; }
   .proj-list li::before {
-    content: "▸";
+    content: "•";
     position: absolute;
     left: 0;
     color: #38BDF8;
+    font-weight: 700;
   }
   .stack-row { display: flex; flex-wrap: wrap; gap: 7px; }
   .stack-pill {
@@ -399,6 +405,20 @@
     border: 1px solid rgba(56, 189, 248, 0.25);
     color: #7DD3FC;
   }
+  .proj-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .pa-live { color: #34D399; text-decoration: none; }
+  .pa-live:hover { text-decoration: underline; }
+  .pa-git { color: #FBBF24; text-decoration: none; }
+  .pa-git:hover { text-decoration: underline; }
 
       .skills-box {
         background: #0B0F17;
@@ -526,12 +546,91 @@
         <div>
     <div style="border-radius:18px;overflow:hidden;border:1px solid rgba(15,23,42,0.12);background:#0B0F17;box-shadow:0 16px 36px rgba(15,23,42,0.16);height:100%;display:flex;flex-direction:column;">
       <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#111724;border-bottom:1px solid rgba(255,255,255,0.08);">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#38BDF8;">VIDEO DEMO • CHIẾU SÁNG CÔNG CỘNG</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#34D399;">MP4 REAL HARDWARE</span>
+      </div>
+      <video controls playsinline preload="metadata" src="images/pedestrian-lighting.mp4" style="width:100%;height:100%;min-height:240px;max-height:310px;background:#000;object-fit:cover;display:block;"></video>
+    </div>
+    </div>
+        <div>
+<div class="proj-card">
+  <div>
+    <div class="proj-eyebrow">DỰ ÁN 01 • IOT &amp; EMBEDDED VIDEO</div>
+    <h3 class="proj-title">Hệ thống Chiếu sáng Công cộng Thông minh cho Người đi bộ</h3>
+    
+    <ul class="proj-list">
+      <li><strong>Vấn đề:</strong> Đèn công cộng sáng 100% suốt đêm gây lãng phí điện năng, nhưng tắt hẳn lại thiếu an toàn cho người đi bộ.</li>
+    <li><strong>Công cụ &amp; Kiến thức áp dụng:</strong> Học &amp; dùng Arduino IDE / PlatformIO, vi điều khiển ESP32/Arduino, cảm biến chuyển động PIR, quang trở LDR và điều xung PWM.</li>
+    <li><strong>Quy trình &amp; Giải pháp:</strong> Lắp mạch breadboard → viết firmware đo ánh sáng &amp; chuyển động → tăng sáng 100% khi có người và giảm 25% khi vắng.</li>
+    <li><strong>Kết quả:</strong> Mô hình thực tế vận hành mượt theo bước chân người đi bộ (xem video demo trực tiếp bên cạnh).</li>
+    </ul>
+    <div class="stack-row">
+      <span class="stack-pill">ESP32 / Arduino</span>
+    <span class="stack-pill">Cảm biến PIR</span>
+    <span class="stack-pill">Quang trở LDR</span>
+    <span class="stack-pill">LED PWM</span>
+    <span class="stack-pill">PlatformIO</span>
+    </div>
+  </div>
+  <div class="proj-actions"><a href="https://github.com/Datnguyen1706" target="_blank" rel="noopener noreferrer" class="pa-git">XEM TRÊN GITHUB →</a></div>
+</div>
+</div>
+      </div>
+    
+      <div class="proj-row">
+        <div>
+    <div style="border-radius:18px;overflow:hidden;border:1px solid rgba(15,23,42,0.12);background:#0B0F17;box-shadow:0 16px 36px rgba(15,23,42,0.16);height:100%;display:flex;flex-direction:column;">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#111724;border-bottom:1px solid rgba(255,255,255,0.08);">
         <div style="display:flex;gap:6px;">
           <span style="width:10px;height:10px;border-radius:50%;background:#ef4444;display:inline-block;"></span>
           <span style="width:10px;height:10px;border-radius:50%;background:#eab308;display:inline-block;"></span>
           <span style="width:10px;height:10px;border-radius:50%;background:#22c55e;display:inline-block;"></span>
         </div>
-        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#38BDF8;">PROJECT 01 • OPENCV + ESP32</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#38BDF8;">PROJECT 02 • PROTASK • LHU</span>
+      </div>
+      <svg viewBox="0 0 540 240" style="width:100%;flex:1;display:block;background:#080D16;">
+        <rect x="18" y="18" width="504" height="204" rx="12" fill="#0F172A" stroke="rgba(56,189,248,0.28)" />
+        <text x="26" y="54" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">// Kanban / Gantt / Drag & Drop</text>
+        <line x1="26" y1="70" x2="500" y2="70" stroke="rgba(255,255,255,0.08)" />
+        <text x="26" y="105" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">const COLUMNS = ['backlog','todo','doing','done'];</text><text x="26" y="129" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">// 4-Col CSS Grid + HTML5 Native Drag & Drop 60fps</text><text x="26" y="153" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">// Modules: Kanban, Gantt, Calendar, Resource</text><text x="26" y="177" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">function calcProgress(tasks) { return pct + '%'; }</text><text x="26" y="201" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">// Live: datnguyen1706.github.io/Project-Task-Management/</text>
+      </svg>
+    </div>
+    </div>
+        <div>
+<div class="proj-card">
+  <div>
+    <div class="proj-eyebrow">DỰ ÁN 02 • WEB FULLSTACK &amp; PROTASK</div>
+    <h3 class="proj-title">PROTASK — Phân hệ: Quản lý Dự án &amp; Công việc (Project Task Management)</h3>
+    
+    <ul class="proj-list">
+      <li><strong>Vấn đề:</strong> Nhóm sinh viên làm đồ án thường rời rạc công việc trên tin nhắn, khó theo dõi tiến độ từng Sprint.</li>
+    <li><strong>Công cụ &amp; Kiến thức áp dụng:</strong> Học &amp; dùng VS Code, HTML5 Semantic, CSS Grid/Flexbox 4 cột, HTML5 Native Drag &amp; Drop API, JavaScript (ES6+), LocalStorage &amp; GitHub Pages.</li>
+    <li><strong>Quy trình &amp; Giải pháp:</strong> Thiết kế giao diện nhiều phân hệ (Kanban, Gantt, Calendar, Tài nguyên) → lập trình kéo thả 60fps &amp; tự động tính % hoàn thành.</li>
+    <li><strong>Kết quả:</strong> Ứng dụng web Live Demo chạy mượt trên trình duyệt, hỗ trợ tạo task mới và đổi giao diện Sáng/Tối.</li>
+    </ul>
+    <div class="stack-row">
+      <span class="stack-pill">HTML5 / CSS Grid</span>
+    <span class="stack-pill">JavaScript (ES6+)</span>
+    <span class="stack-pill">Drag &amp; Drop 60fps</span>
+    <span class="stack-pill">Kanban / Gantt</span>
+    <span class="stack-pill">GitHub Pages</span>
+    </div>
+  </div>
+  <div class="proj-actions"><a href="https://datnguyen1706.github.io/Project-Task-Management/" target="_blank" rel="noopener noreferrer" class="pa-live">TRẢI NGHIỆM LIVE DEMO ↗</a><a href="https://github.com/Datnguyen1706/Project-Task-Management" target="_blank" rel="noopener noreferrer" class="pa-git">XEM TRÊN GITHUB →</a></div>
+</div>
+</div>
+      </div>
+    
+      <div class="proj-row">
+        <div>
+    <div style="border-radius:18px;overflow:hidden;border:1px solid rgba(15,23,42,0.12);background:#0B0F17;box-shadow:0 16px 36px rgba(15,23,42,0.16);height:100%;display:flex;flex-direction:column;">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#111724;border-bottom:1px solid rgba(255,255,255,0.08);">
+        <div style="display:flex;gap:6px;">
+          <span style="width:10px;height:10px;border-radius:50%;background:#ef4444;display:inline-block;"></span>
+          <span style="width:10px;height:10px;border-radius:50%;background:#eab308;display:inline-block;"></span>
+          <span style="width:10px;height:10px;border-radius:50%;background:#22c55e;display:inline-block;"></span>
+        </div>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#38BDF8;">PROJECT 03 • OPENCV + ESP32</span>
       </div>
       <svg viewBox="0 0 540 240" style="width:100%;flex:1;display:block;background:#080D16;">
         <rect x="18" y="18" width="504" height="204" rx="12" fill="#0F172A" stroke="rgba(56,189,248,0.28)" />
@@ -543,21 +642,25 @@
     </div>
         <div>
 <div class="proj-card">
-  <div class="proj-eyebrow">DỰ ÁN 01 • IOT &amp; COMPUTER VISION</div>
-  <h3 class="proj-title">Xe ô tô tự hành chạy theo làn đường</h3>
-  <p class="proj-desc">Mô hình xe IoT nhận diện vạch kẻ đường theo thời gian thực bằng camera (ROI + Canny Edge + Hough Transform) kết hợp cảm biến siêu âm HC-SR04 và bộ điều khiển PID điều chỉnh góc lái &amp; tốc độ PWM qua ESP32.</p>
-  <ul class="proj-list">
-    <li>Xử lý ảnh OpenCV phát hiện hai vạch làn đường ổn định dưới nhiều góc sáng.</li>
-    <li>Thuật toán PID tự động giữ làn mượt mà khi vào cua và phanh khẩn cấp trước vật cản.</li>
-    <li>Truyền nhận tín hiệu nối tiếp giữa Python Vision và vi điều khiển ESP32 / Arduino.</li>
-  </ul>
-  <div class="stack-row">
-    <span class="stack-pill">Python</span>
+  <div>
+    <div class="proj-eyebrow">DỰ ÁN 03 • IOT &amp; COMPUTER VISION</div>
+    <h3 class="proj-title">Xe ô tô tự hành chạy theo làn đường</h3>
+    
+    <ul class="proj-list">
+      <li><strong>Vấn đề:</strong> Xe mô hình chạy lệch làn hoặc rung lắc khi vào cua dưới ánh sáng thay đổi trong phòng lab.</li>
+    <li><strong>Công cụ &amp; Kiến thức áp dụng:</strong> Học &amp; dùng Python, OpenCV (HSV, ROI, Canny, Hough Transform), bộ điều khiển PID, giao tiếp Serial và ESP32/Arduino.</li>
+    <li><strong>Quy trình &amp; Giải pháp:</strong> Thu khung hình camera → trích xuất hai vạch làn → tính độ lệch tâm → xuất góc lái PID qua PWM kết hợp HC-SR04 tránh vật cản.</li>
+    <li><strong>Kết quả:</strong> Xe bám làn ổn định qua khúc cua và tự phanh khẩn cấp khi gặp chướng ngại vật.</li>
+    </ul>
+    <div class="stack-row">
+      <span class="stack-pill">Python</span>
     <span class="stack-pill">OpenCV</span>
     <span class="stack-pill">ESP32 / Arduino</span>
     <span class="stack-pill">PID Control</span>
     <span class="stack-pill">HC-SR04</span>
+    </div>
   </div>
+  <div class="proj-actions"><a href="https://github.com/Datnguyen1706" target="_blank" rel="noopener noreferrer" class="pa-git">XEM TRÊN GITHUB →</a></div>
 </div>
 </div>
       </div>
@@ -571,7 +674,7 @@
           <span style="width:10px;height:10px;border-radius:50%;background:#eab308;display:inline-block;"></span>
           <span style="width:10px;height:10px;border-radius:50%;background:#22c55e;display:inline-block;"></span>
         </div>
-        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#38BDF8;">PROJECT 02 • YOLOv8 + OCR</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#38BDF8;">PROJECT 04 • YOLOv8 + OCR</span>
       </div>
       <svg viewBox="0 0 540 240" style="width:100%;flex:1;display:block;background:#080D16;">
         <rect x="18" y="18" width="504" height="204" rx="12" fill="#0F172A" stroke="rgba(56,189,248,0.28)" />
@@ -583,21 +686,25 @@
     </div>
         <div>
 <div class="proj-card">
-  <div class="proj-eyebrow">DỰ ÁN 02 • AI &amp; SMART IOT</div>
-  <h3 class="proj-title">Hệ thống Camera phạt nguội thông minh</h3>
-  <p class="proj-desc">Hệ thống AI &amp; Thị giác máy tính phát hiện phương tiện vượt đèn đỏ hoặc sai làn, tự động cắt vùng biển số, nhận diện ký tự Việt Nam (ANPR / OCR) và đồng bộ bằng chứng về Dashboard quản lý.</p>
-  <ul class="proj-list">
-    <li>Nhận diện trạng thái đèn tín hiệu &amp; theo dõi quỹ đạo phương tiện vượt vạch dừng.</li>
-    <li>Cắt vùng biển số xe, cân chỉnh phối cảnh và đọc ký tự tự động bằng EasyOCR.</li>
-    <li>Lưu trữ snapshot vi phạm, timestamp và mã biển số qua REST API.</li>
-  </ul>
-  <div class="stack-row">
-    <span class="stack-pill">YOLOv8</span>
+  <div>
+    <div class="proj-eyebrow">DỰ ÁN 04 • AI &amp; SMART IOT</div>
+    <h3 class="proj-title">Hệ thống Camera phạt nguội thông minh</h3>
+    
+    <ul class="proj-list">
+      <li><strong>Vấn đề:</strong> Giám sát thủ công tại nút giao khó bắt kịp xe vượt đèn đỏ và ghi nhận biển số chính xác.</li>
+    <li><strong>Công cụ &amp; Kiến thức áp dụng:</strong> Học &amp; dùng Python, YOLOv8 nhận diện vật thể, OpenCV cắt/khử nhiễu biển số, EasyOCR &amp; FastAPI/Node.js.</li>
+    <li><strong>Quy trình &amp; Giải pháp:</strong> Đồng bộ trạng thái đèn tín hiệu &amp; vạch dừng → cắt ROI biển số → đọc ký tự OCR → đẩy ảnh bằng chứng về Dashboard.</li>
+    <li><strong>Kết quả:</strong> Tự động ghi nhận thời gian, ảnh vi phạm và mã biển số phục vụ tra cứu nhanh.</li>
+    </ul>
+    <div class="stack-row">
+      <span class="stack-pill">YOLOv8</span>
     <span class="stack-pill">OpenCV</span>
     <span class="stack-pill">EasyOCR</span>
     <span class="stack-pill">FastAPI / Node</span>
     <span class="stack-pill">IoT Trigger</span>
+    </div>
   </div>
+  <div class="proj-actions"><a href="https://github.com/Datnguyen1706" target="_blank" rel="noopener noreferrer" class="pa-git">XEM TRÊN GITHUB →</a></div>
 </div>
 </div>
       </div>
@@ -611,47 +718,7 @@
           <span style="width:10px;height:10px;border-radius:50%;background:#eab308;display:inline-block;"></span>
           <span style="width:10px;height:10px;border-radius:50%;background:#22c55e;display:inline-block;"></span>
         </div>
-        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#38BDF8;">PROJECT 03 • REACT + NODE</span>
-      </div>
-      <svg viewBox="0 0 540 240" style="width:100%;flex:1;display:block;background:#080D16;">
-        <rect x="18" y="18" width="504" height="204" rx="12" fill="#0F172A" stroke="rgba(56,189,248,0.28)" />
-        <text x="26" y="54" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">// Fullstack REST API & JWT Auth</text>
-        <line x1="26" y1="70" x2="500" y2="70" stroke="rgba(255,255,255,0.08)" />
-        <text x="26" y="105" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">router.get('/records', verifyJWT, async (req, res) => {</text><text x="26" y="129" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">  const items = await RecordModel.find(filter)</text><text x="26" y="153" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">    .sort({ createdAt: -1 }).limit(50);</text><text x="26" y="177" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">  return res.json({ ok: true, data: items });</text><text x="26" y="201" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">}); // Responsive Tailwind UI + SQL/MongoDB</text>
-      </svg>
-    </div>
-    </div>
-        <div>
-<div class="proj-card">
-  <div class="proj-eyebrow">DỰ ÁN 03 • WEBSITE FULLSTACK</div>
-  <h3 class="proj-title">Hệ thống Web Fullstack &amp; REST API Dashboard</h3>
-  <p class="proj-desc">Nền tảng website quản lý dữ liệu theo thời gian thực gồm giao diện Frontend Responsive hiện đại kết nối Backend Node.js/Express chuẩn RESTful, xác thực JWT và lưu trữ cơ sở dữ liệu.</p>
-  <ul class="proj-list">
-    <li>Frontend xây dựng theo kiến trúc component tái sử dụng, tối ưu UX trên desktop &amp; mobile.</li>
-    <li>Backend REST API bảo mật với JWT Auth, phân quyền và validate dữ liệu đầu vào.</li>
-    <li>Đồng bộ CRUD tức thời với cơ sở dữ liệu MongoDB / SQL và xuất báo cáo.</li>
-  </ul>
-  <div class="stack-row">
-    <span class="stack-pill">React / Tailwind</span>
-    <span class="stack-pill">Node.js / Express</span>
-    <span class="stack-pill">REST API</span>
-    <span class="stack-pill">MongoDB / SQL</span>
-    <span class="stack-pill">JWT Auth</span>
-  </div>
-</div>
-</div>
-      </div>
-    
-      <div class="proj-row">
-        <div>
-    <div style="border-radius:18px;overflow:hidden;border:1px solid rgba(15,23,42,0.12);background:#0B0F17;box-shadow:0 16px 36px rgba(15,23,42,0.16);height:100%;display:flex;flex-direction:column;">
-      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#111724;border-bottom:1px solid rgba(255,255,255,0.08);">
-        <div style="display:flex;gap:6px;">
-          <span style="width:10px;height:10px;border-radius:50%;background:#ef4444;display:inline-block;"></span>
-          <span style="width:10px;height:10px;border-radius:50%;background:#eab308;display:inline-block;"></span>
-          <span style="width:10px;height:10px;border-radius:50%;background:#22c55e;display:inline-block;"></span>
-        </div>
-        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#38BDF8;">PROJECT 04 • FIGMA + PREMIERE</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#38BDF8;">PROJECT 05 • FIGMA + PREMIERE</span>
       </div>
       <svg viewBox="0 0 540 240" style="width:100%;flex:1;display:block;background:#080D16;">
         <rect x="18" y="18" width="504" height="204" rx="12" fill="#0F172A" stroke="rgba(56,189,248,0.28)" />
@@ -663,21 +730,25 @@
     </div>
         <div>
 <div class="proj-card">
-  <div class="proj-eyebrow">DỰ ÁN 04 • THIẾT KẾ UI/UX &amp; MEDIA</div>
-  <h3 class="proj-title">Hệ thống Thiết kế Giao diện &amp; Dựng Video Truyền thông</h3>
-  <p class="proj-desc">Thiết kế Prototype chuẩn UI/UX trên Figma với hệ thống Dark Mode (#0B0F17 / #38BDF8), kết hợp xử lý đồ họa Photoshop/Illustrator và dựng video bài giảng/sự kiện trên Premiere Pro &amp; CapCut.</p>
-  <ul class="proj-list">
-    <li>Xây dựng Wireframe, Design System 12 cột và nguyên mẫu tương tác trực quan trên Figma.</li>
-    <li>Thiết kế ấn phẩm truyền thông, banner và bộ nhận diện hình ảnh đồng bộ.</li>
-    <li>Cắt ghép video theo nhịp điệu âm thanh, Motion Graphics và Color Grading.</li>
-  </ul>
-  <div class="stack-row">
-    <span class="stack-pill">Figma UI/UX</span>
+  <div>
+    <div class="proj-eyebrow">DỰ ÁN 05 • THIẾT KẾ UI/UX &amp; MEDIA</div>
+    <h3 class="proj-title">Hệ thống Thiết kế Giao diện &amp; Dựng Video Truyền thông</h3>
+    
+    <ul class="proj-list">
+      <li><strong>Vấn đề:</strong> Sản phẩm kỹ thuật dễ thiếu sức hút nếu không có bộ giao diện UI/UX chuẩn và video giới thiệu trực quan.</li>
+    <li><strong>Công cụ &amp; Kiến thức áp dụng:</strong> Học &amp; dùng Figma (Design System, Prototype), Photoshop, Illustrator, Premiere Pro, After Effects và CapCut.</li>
+    <li><strong>Quy trình &amp; Giải pháp:</strong> Dựng Wireframe 12 cột &amp; phối màu Dark Mode → sản xuất ấn phẩm &amp; cắt dựng video theo nhịp điệu, Color Grading.</li>
+    <li><strong>Kết quả:</strong> Bộ giao diện web đồng bộ và video trình bày đồ án mạch lạc, chuyên nghiệp.</li>
+    </ul>
+    <div class="stack-row">
+      <span class="stack-pill">Figma UI/UX</span>
     <span class="stack-pill">Photoshop / Ai</span>
     <span class="stack-pill">Premiere Pro</span>
     <span class="stack-pill">After Effects</span>
     <span class="stack-pill">CapCut</span>
+    </div>
   </div>
+  <div class="proj-actions"><a href="https://github.com/Datnguyen1706" target="_blank" rel="noopener noreferrer" class="pa-git">XEM TRÊN GITHUB →</a></div>
 </div>
 </div>
       </div>

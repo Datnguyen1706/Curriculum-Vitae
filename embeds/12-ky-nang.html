@@ -33,7 +33,9 @@
   .skp-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #38BDF8; margin-bottom: 8px; }
   .skp-title { font-family: 'Times New Roman', Times, serif; font-size: clamp(26px, 4vw, 38px); font-weight: 700; color: #F8FAFC; line-height: 1.15; margin-bottom: 10px; }
   .skp-sub { max-width: 600px; font-size: 14px; line-height: 1.65; color: #94A3B8; }
+  .skp-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
   .skp-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  @media (max-width: 900px) { .skp-grid-3 { grid-template-columns: 1fr; } }
   .skp-card {
     background: rgba(11, 15, 23, 0.95);
     border: 1px solid rgba(255, 255, 255, 0.09);
@@ -92,11 +94,52 @@
 <div class="skp-wrap">
   <div class="skp-banner">
     <div>
-      <div class="skp-eyebrow">03 / SKILLS &amp; CERTIFICATIONS</div>
-      <h1 class="skp-title">Kỹ năng &amp; Chứng chỉ</h1>
-      <p class="skp-sub">Sự giao thoa giữa sáng tạo thị giác (UI/UX &amp; Video) và kỹ thuật lập trình phần mềm Fullstack — phần cứng nhúng IoT &amp; Computer Vision.</p>
+      <div class="skp-eyebrow">02 / CAPABILITIES • SKILLS &amp; TOOLS</div>
+      <h1 class="skp-title">Kỹ năng &amp; Công cụ (Skills)</h1>
+      <p class="skp-sub">Làm rõ kiến thức chuyên môn, phần mềm/công cụ sử dụng và kỹ năng mềm triển khai từng dự án.</p>
     </div>
-    <span class="skp-tag">04 LĨNH VỰC CHUYÊN MÔN</span>
+    <span class="skp-tag">03 NHÓM NĂNG LỰC CHÍNH</span>
+  </div>
+
+  <!-- 3-Column Capabilities Overview matching Reference #2 -->
+  <div class="skp-grid-3">
+    <div class="skp-card">
+      <div class="skp-head"><h3>&lt;/&gt; Hard Skills (Chuyên môn)</h3></div>
+      <div class="soft-row">
+        <span class="soft-pill">HTML5 / Semantic Web</span>
+        <span class="soft-pill">CSS3 / CSS Grid / Tailwind</span>
+        <span class="soft-pill">JavaScript (ES6+) / React</span>
+        <span class="soft-pill">Node.js / REST API / SQL</span>
+        <span class="soft-pill">Python &amp; OpenCV / YOLOv8</span>
+        <span class="soft-pill">IoT ESP32 / PWM / Cảm biến</span>
+        <span class="soft-pill">UI/UX Wireframe &amp; Video Cut</span>
+      </div>
+    </div>
+
+    <div class="skp-card">
+      <div class="skp-head"><h3>⚙ Công cụ sử dụng (Tools)</h3></div>
+      <div class="soft-row">
+        <span class="soft-pill">Visual Studio Code</span>
+        <span class="soft-pill">Git &amp; GitHub Pages</span>
+        <span class="soft-pill">PlatformIO / Arduino IDE</span>
+        <span class="soft-pill">Figma (Design &amp; Prototype)</span>
+        <span class="soft-pill">Premiere Pro / AfterFX / CapCut</span>
+        <span class="soft-pill">Photoshop / Illustrator</span>
+        <span class="soft-pill">SSMS / MongoDB Compass</span>
+      </div>
+    </div>
+
+    <div class="skp-card">
+      <div class="skp-head"><h3>✦ Soft Skills (Kỹ năng mềm)</h3></div>
+      <div class="soft-row">
+        <span class="soft-pill">Phân tích bài toán &amp; Quy trình</span>
+        <span class="soft-pill">Làm việc nhóm (Git Workflow)</span>
+        <span class="soft-pill">Tư duy giải quyết vấn đề</span>
+        <span class="soft-pill">Tự nghiên cứu tài liệu kỹ thuật</span>
+        <span class="soft-pill">Thuyết trình &amp; Bảo vệ đồ án</span>
+        <span class="soft-pill">Quản lý tiến độ Sprint / Kanban</span>
+      </div>
+    </div>
   </div>
 
   <div class="skp-grid-2">
